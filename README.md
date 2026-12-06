@@ -76,7 +76,10 @@ npm run dev      # start the dev server
 ```
 
 Use `npm ci`, not `npm install`: `npm install` can rewrite the lockfile. CI uses
-Node 20.
+Node 22 (Vite 8 needs 20.19+ or 22.12+, Vitest 5 and jsdom 31 need 22). The
+stack: Firebase 13 (modular API), Vite 8 (Rolldown; vendor chunks come from
+`build.rolldownOptions.output.codeSplitting` in `vite.config.ts`), Vitest 5 with
+jsdom and React Testing Library 16.
 
 ### Formatting and the pre-commit hook
 
