@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef } from "react";
 import Message from "./Message";
-import { auth, db } from "../firebase";
+import { auth, db } from "../../../shared/services/firebase";
 import {
   query,
   collection,
@@ -8,7 +8,7 @@ import {
   limit,
   onSnapshot,
 } from "firebase/firestore";
-import type { ChatMessage } from "../types";
+import type { ChatMessage } from "../models/message";
 import { isSameDay, formatDaySeparator } from "../utils/time";
 
 const PAGE_SIZE = 25;
@@ -44,7 +44,7 @@ const Chat = ({ chatPath }: ChatProps) => {
     const q = query(
       collection(db, [...chatPath, "messages"].join("/")),
       orderBy("timestamp", "desc"),
-      limit(messageLimit)
+      limit(messageLimit),
     );
 
     const unsubscribe = onSnapshot(
@@ -63,7 +63,7 @@ const Chat = ({ chatPath }: ChatProps) => {
         // are misconfigured — surface it instead of failing silently.
         console.error("Failed to load messages:", error);
         setStatus("error");
-      }
+      },
     );
 
     return () => unsubscribe();

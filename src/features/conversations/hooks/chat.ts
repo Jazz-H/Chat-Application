@@ -1,5 +1,5 @@
 import { createContext, useContext } from "react";
-import type { Room } from "../rooms";
+import type { Room } from "../models/rooms";
 
 // The currently open conversation — either a public room or a 1:1 DM.
 export type ActiveChat =

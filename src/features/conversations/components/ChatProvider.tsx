@@ -1,8 +1,8 @@
 import { useState, type ReactNode } from "react";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
-import { DEFAULT_ROOM, type Room } from "../rooms";
-import { ChatContext, dmId, type ActiveChat } from "./chat";
+import { auth, db } from "../../../shared/services/firebase";
+import { DEFAULT_ROOM, type Room } from "../models/rooms";
+import { ChatContext, dmId, type ActiveChat } from "../hooks/chat";
 
 const ChatProvider = ({ children }: { children: ReactNode }) => {
   const [active, setActive] = useState<ActiveChat>(() => {
@@ -32,7 +32,7 @@ const ChatProvider = ({ children }: { children: ReactNode }) => {
           },
           updatedAt: serverTimestamp(),
         },
-        { merge: true }
+        { merge: true },
       );
     } catch (err) {
       console.error("Failed to open conversation:", err);

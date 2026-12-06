@@ -6,7 +6,7 @@
 export function nextReactions(
   reactions: Record<string, string[]> | undefined,
   emoji: string,
-  uid: string
+  uid: string,
 ): Record<string, string[]> {
   const next: Record<string, string[]> = {};
   for (const [key, uids] of Object.entries(reactions ?? {})) {

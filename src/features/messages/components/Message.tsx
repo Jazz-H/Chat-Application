@@ -1,15 +1,15 @@
 import { useState, useRef, type FormEvent } from "react";
-import { auth } from "../firebase";
+import { auth } from "../../../shared/services/firebase";
 import { formatClockTime } from "../utils/time";
-import Avatar from "./Avatar";
+import Avatar from "../../../shared/components/Avatar";
 import {
   toggleReaction,
   deleteMessage,
   editMessage,
-} from "../lib/messageActions";
-import ConfirmDialog from "./ConfirmDialog";
-import { useChat } from "../chat/chat";
-import type { ChatMessage } from "../types";
+} from "../services/messageActions";
+import ConfirmDialog from "../../../shared/components/ConfirmDialog";
+import { useChat } from "../../conversations/hooks/chat";
+import type { ChatMessage } from "../models/message";
 
 const QUICK_REACTIONS = ["👍", "❤️", "😂", "🎉", "😮", "😢"];
 
@@ -109,7 +109,7 @@ const Message = ({
   const react = (emoji: string) => {
     if (uid) {
       toggleReaction(chatPath, message.id, emoji, message.reactions, uid).catch(
-        () => showError("Couldn't add reaction.")
+        () => showError("Couldn't add reaction."),
       );
     }
     setPicker(false);
@@ -119,7 +119,7 @@ const Message = ({
 
   const confirmDelete = () => {
     deleteMessage(chatPath, message.id).catch(() =>
-      showError("Couldn't delete message.")
+      showError("Couldn't delete message."),
     );
     setConfirmOpen(false);
   };
@@ -129,7 +129,7 @@ const Message = ({
     const text = editText.trim();
     if (text && text !== message.text) {
       editMessage(chatPath, message.id, text).catch(() =>
-        showError("Couldn't save edit.")
+        showError("Couldn't save edit."),
       );
     }
     setEditing(false);

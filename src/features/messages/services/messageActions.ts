@@ -1,6 +1,6 @@
 import { doc, updateDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "../firebase";
-import { nextReactions } from "./reactions";
+import { db } from "../../../shared/services/firebase";
+import { nextReactions } from "../models/reactions";
 
 function messageRef(chatPath: string[], messageId: string) {
   return doc(db, [...chatPath, "messages", messageId].join("/"));
@@ -12,7 +12,7 @@ export function toggleReaction(
   messageId: string,
   emoji: string,
   reactions: Record<string, string[]> | undefined,
-  uid: string
+  uid: string,
 ) {
   return updateDoc(messageRef(chatPath, messageId), {
     reactions: nextReactions(reactions, emoji, uid),
@@ -26,7 +26,7 @@ export function deleteMessage(chatPath: string[], messageId: string) {
 export function editMessage(
   chatPath: string[],
   messageId: string,
-  text: string
+  text: string,
 ) {
   return updateDoc(messageRef(chatPath, messageId), {
     text,

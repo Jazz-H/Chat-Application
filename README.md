@@ -53,35 +53,55 @@ TypeScript, Vite, and Firebase, and deployed to Firebase Hosting via CI/CD.
 
 ```
 src/
-  chat/         # ChatProvider, context, active-conversation helpers
-  components/   # UI (ChatLayout, SidebarNav, Chat, Message, SendMessage, ...)
-  hooks/        # useTyping
-  lib/          # messageActions, image compression, sentry init
-  utils/        # time formatting
-  firebase.ts   # Firebase init (auth, db)
-  rooms.ts      # channel definitions
-firestore.rules # Firestore security rules
+  main.tsx, App.tsx, ChatLayout.tsx   # entry, sign-in gate, signed-in shell
+  features/
+    auth/           # SignIn
+    conversations/  # ChatProvider + useChat, SidebarNav, Header, channel list
+    messages/       # Chat, Message, SendMessage, TypingIndicator, useTyping,
+                    # reactions, message actions, image compression, time
+  shared/
+    components/     # Avatar, Logo, ConfirmDialog
+    services/       # Firebase init (auth, db), Sentry init
+firestore.rules     # Firestore security rules
 ```
+
+Each feature folder holds `components/`, `hooks/`, `models/`, `services/` and
+`utils/` as it needs them (Layout: By-Feature, declared in `CLAUDE.md`).
 
 ## 🚀 Getting Started
 
 ```bash
-npm install
+npm ci           # install exactly what package-lock.json pins; also turns on the pre-commit hook
 npm run dev      # start the dev server
 ```
+
+Use `npm ci`, not `npm install`: `npm install` can rewrite the lockfile. CI uses
+Node 20.
+
+### Formatting and the pre-commit hook
+
+Every file Prettier supports is formatted with Prettier's defaults
+(`.prettierrc.json` is `{}`; `.prettierignore` lists what it skips). The dev
+tools are pinned exactly in `package.json`: Prettier 3.8.4, Husky 9.1.7 and
+lint-staged 15.5.2. Husky's pre-commit hook (`.husky/pre-commit`) runs
+lint-staged (`.lintstagedrc.json`: ESLint `--fix` and Prettier on staged files),
+then `npm run typecheck` and `npm test`. CI runs `npm run format:check`. Never
+commit with `--no-verify`.
 
 Other scripts:
 
 ```bash
-npm run build      # typecheck + production build (outputs to build/)
-npm run lint       # ESLint (max-warnings 0)
-npm run typecheck  # tsc --noEmit
-npm run format     # Prettier
+npm run build         # typecheck + production build (outputs to build/)
+npm run lint          # ESLint (max-warnings 0)
+npm run typecheck     # tsc --noEmit
+npm run format        # Prettier, whole repo
+npm run format:check  # what CI runs
+npm test              # Vitest
 ```
 
 ### Firebase configuration
 
-The web Firebase config in `src/firebase.ts` is safe to commit — access is
+The web Firebase config in `src/shared/services/firebase.ts` is safe to commit — access is
 controlled by **security rules**, not key secrecy. To run against your own
 project, swap the config and publish `firestore.rules`
 (Firebase Console → Firestore → Rules), then enable the **Google** and
@@ -96,6 +116,7 @@ deploys to Firebase Hosting. Pull requests get an automatic preview channel.
 
 ## 🗺 Roadmap
 
-- Automated tests (Vitest + React Testing Library + Firebase emulator)
+- Tests against the Firebase emulator (security rules and data paths); unit
+  tests with Vitest + React Testing Library already run in CI
 - Presence (online/away)
 - Moderation (rate limiting / profanity) via Cloud Functions

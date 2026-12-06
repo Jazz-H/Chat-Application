@@ -16,13 +16,13 @@ describe("isSameDay", () => {
 
   it("is true for two times on the same calendar day", () => {
     expect(
-      isSameDay(ts(new Date(2026, 0, 1, 9)), ts(new Date(2026, 0, 1, 23)))
+      isSameDay(ts(new Date(2026, 0, 1, 9)), ts(new Date(2026, 0, 1, 23))),
     ).toBe(true);
   });
 
   it("is false across different days", () => {
     expect(isSameDay(ts(new Date(2026, 0, 1)), ts(new Date(2026, 0, 2)))).toBe(
-      false
+      false,
     );
   });
 });

@@ -1,7 +1,7 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import type { Timestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
+import { auth, db } from "../../../shared/services/firebase";
 
 interface TypingIndicatorProps {
   chatPath: string[];
@@ -49,7 +49,7 @@ const TypingIndicator = ({ chatPath }: TypingIndicatorProps) => {
         });
         setEntries(next);
       },
-      () => undefined
+      () => undefined,
     );
     return () => unsubscribe();
     // eslint-disable-next-line react-hooks/exhaustive-deps

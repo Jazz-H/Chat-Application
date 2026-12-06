@@ -5,10 +5,10 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import { auth, db } from "../firebase";
+import { auth, db } from "../../../shared/services/firebase";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useTyping } from "../hooks/useTyping";
-import { compressImageToDataUrl, MAX_IMAGE_BYTES } from "../lib/image";
+import { compressImageToDataUrl, MAX_IMAGE_BYTES } from "../services/image";
 
 const MAX_LENGTH = 500;
 
