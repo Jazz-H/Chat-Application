@@ -49,7 +49,7 @@ const TypingIndicator = ({ chatPath }: TypingIndicatorProps) => {
         });
         setEntries(next);
       },
-      () => undefined
+      () => undefined,
     );
     return () => unsubscribe();
     // eslint-disable-next-line react-hooks/exhaustive-deps

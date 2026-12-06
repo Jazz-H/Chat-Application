@@ -150,7 +150,7 @@ const SignIn = () => {
         const cred = await createUserWithEmailAndPassword(
           auth,
           email,
-          password
+          password,
         );
         const name = displayName.trim() || email.split("@")[0];
         if (name) {

@@ -44,7 +44,7 @@ const Chat = ({ chatPath }: ChatProps) => {
     const q = query(
       collection(db, [...chatPath, "messages"].join("/")),
       orderBy("timestamp", "desc"),
-      limit(messageLimit)
+      limit(messageLimit),
     );
 
     const unsubscribe = onSnapshot(
@@ -63,7 +63,7 @@ const Chat = ({ chatPath }: ChatProps) => {
         // are misconfigured — surface it instead of failing silently.
         console.error("Failed to load messages:", error);
         setStatus("error");
-      }
+      },
     );
 
     return () => unsubscribe();

@@ -31,7 +31,7 @@ const SidebarNav = ({ mobileOpen, onClose }: SidebarNavProps) => {
     if (!myUid) return;
     const q = query(
       collection(db, "conversations"),
-      where("members", "array-contains", myUid)
+      where("members", "array-contains", myUid),
     );
     const unsubscribe = onSnapshot(
       q,
@@ -55,7 +55,7 @@ const SidebarNav = ({ mobileOpen, onClose }: SidebarNavProps) => {
         list.sort((a, b) => b.updatedAt - a.updatedAt);
         setDms(list);
       },
-      () => undefined
+      () => undefined,
     );
     return () => unsubscribe();
   }, [myUid]);

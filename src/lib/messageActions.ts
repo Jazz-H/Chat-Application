@@ -12,7 +12,7 @@ export function toggleReaction(
   messageId: string,
   emoji: string,
   reactions: Record<string, string[]> | undefined,
-  uid: string
+  uid: string,
 ) {
   return updateDoc(messageRef(chatPath, messageId), {
     reactions: nextReactions(reactions, emoji, uid),
@@ -26,7 +26,7 @@ export function deleteMessage(chatPath: string[], messageId: string) {
 export function editMessage(
   chatPath: string[],
   messageId: string,
-  text: string
+  text: string,
 ) {
   return updateDoc(messageRef(chatPath, messageId), {
     text,

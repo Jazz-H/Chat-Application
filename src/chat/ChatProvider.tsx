@@ -32,7 +32,7 @@ const ChatProvider = ({ children }: { children: ReactNode }) => {
           },
           updatedAt: serverTimestamp(),
         },
-        { merge: true }
+        { merge: true },
       );
     } catch (err) {
       console.error("Failed to open conversation:", err);
