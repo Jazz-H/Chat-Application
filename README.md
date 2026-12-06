@@ -66,17 +66,32 @@ firestore.rules # Firestore security rules
 ## 🚀 Getting Started
 
 ```bash
-npm install
+npm ci           # install exactly what package-lock.json pins; also turns on the pre-commit hook
 npm run dev      # start the dev server
 ```
+
+Use `npm ci`, not `npm install`: `npm install` can rewrite the lockfile. CI uses
+Node 20.
+
+### Formatting and the pre-commit hook
+
+Every file Prettier supports is formatted with Prettier's defaults
+(`.prettierrc.json` is `{}`; `.prettierignore` lists what it skips). The dev
+tools are pinned exactly in `package.json`: Prettier 3.8.4, Husky 9.1.7 and
+lint-staged 15.5.2. Husky's pre-commit hook (`.husky/pre-commit`) runs
+lint-staged (`.lintstagedrc.json`: ESLint `--fix` and Prettier on staged files),
+then `npm run typecheck` and `npm test`. CI runs `npm run format:check`. Never
+commit with `--no-verify`.
 
 Other scripts:
 
 ```bash
-npm run build      # typecheck + production build (outputs to build/)
-npm run lint       # ESLint (max-warnings 0)
-npm run typecheck  # tsc --noEmit
-npm run format     # Prettier
+npm run build         # typecheck + production build (outputs to build/)
+npm run lint          # ESLint (max-warnings 0)
+npm run typecheck     # tsc --noEmit
+npm run format        # Prettier, whole repo
+npm run format:check  # what CI runs
+npm test              # Vitest
 ```
 
 ### Firebase configuration
