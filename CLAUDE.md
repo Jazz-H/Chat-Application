@@ -6,8 +6,8 @@
 grow real users is unknown.
 **Job:** real-time chat that just works: public Channels and private Direct messages, with typing, reactions, edits and
 images, kept safe by `firestore.rules`.
-**Direction:** the README's Roadmap: automated tests (Vitest, React Testing Library, the Firebase emulator), presence
-(online/away), moderation (rate limiting, profanity) via Cloud Functions.
+**Direction:** the README's Roadmap: tests against the Firebase emulator (rules and data paths; Vitest and React Testing
+Library unit tests already exist), presence (online/away), moderation (rate limiting, profanity) via Cloud Functions.
 **Never:** a paid backend by default (images stay data URLs, no Firebase Storage); secrets in the client (the Firebase web
 config is public by design; access lives in the rules); Guests writing.
 **Constraints:** Firebase's free tier (Auth, Firestore, Hosting); a static Vite build in `build/`; deploys from `master`

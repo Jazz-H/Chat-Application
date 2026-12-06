@@ -116,6 +116,7 @@ deploys to Firebase Hosting. Pull requests get an automatic preview channel.
 
 ## 🗺 Roadmap
 
-- Automated tests (Vitest + React Testing Library + Firebase emulator)
+- Tests against the Firebase emulator (security rules and data paths); unit
+  tests with Vitest + React Testing Library already run in CI
 - Presence (online/away)
 - Moderation (rate limiting / profanity) via Cloud Functions

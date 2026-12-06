@@ -9,7 +9,7 @@ import {
 } from "../services/messageActions";
 import ConfirmDialog from "../../../shared/components/ConfirmDialog";
 import { useChat } from "../../conversations/hooks/chat";
-import type { ChatMessage } from "../models/types";
+import type { ChatMessage } from "../models/message";
 
 const QUICK_REACTIONS = ["👍", "❤️", "😂", "🎉", "😮", "😢"];
 

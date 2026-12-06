@@ -8,7 +8,7 @@ import {
   limit,
   onSnapshot,
 } from "firebase/firestore";
-import type { ChatMessage } from "../models/types";
+import type { ChatMessage } from "../models/message";
 import { isSameDay, formatDaySeparator } from "../utils/time";
 
 const PAGE_SIZE = 25;
