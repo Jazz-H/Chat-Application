@@ -1,11 +1,11 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import type { Timestamp } from "firebase/firestore";
-import { auth, db } from "../firebase";
-import { ROOMS } from "../rooms";
-import { useChat } from "../chat/chat";
-import Logo from "./Logo";
-import Avatar from "./Avatar";
+import { auth, db } from "../../../shared/services/firebase";
+import { ROOMS } from "../models/rooms";
+import { useChat } from "../hooks/chat";
+import Logo from "../../../shared/components/Logo";
+import Avatar from "../../../shared/components/Avatar";
 
 interface Conversation {
   id: string;

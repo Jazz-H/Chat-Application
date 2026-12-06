@@ -1,6 +1,6 @@
 import { useState, type FormEvent } from "react";
-import { auth } from "../firebase";
-import Logo from "./Logo";
+import { auth } from "../../../shared/services/firebase";
+import Logo from "../../../shared/components/Logo";
 import {
   GoogleAuthProvider,
   signInWithPopup,

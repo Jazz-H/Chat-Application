@@ -1,15 +1,15 @@
 import { useState, useRef, type FormEvent } from "react";
-import { auth } from "../firebase";
+import { auth } from "../../../shared/services/firebase";
 import { formatClockTime } from "../utils/time";
-import Avatar from "./Avatar";
+import Avatar from "../../../shared/components/Avatar";
 import {
   toggleReaction,
   deleteMessage,
   editMessage,
-} from "../lib/messageActions";
-import ConfirmDialog from "./ConfirmDialog";
-import { useChat } from "../chat/chat";
-import type { ChatMessage } from "../types";
+} from "../services/messageActions";
+import ConfirmDialog from "../../../shared/components/ConfirmDialog";
+import { useChat } from "../../conversations/hooks/chat";
+import type { ChatMessage } from "../models/types";
 
 const QUICK_REACTIONS = ["👍", "❤️", "😂", "🎉", "😮", "😢"];
 

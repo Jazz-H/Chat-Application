@@ -53,15 +53,20 @@ TypeScript, Vite, and Firebase, and deployed to Firebase Hosting via CI/CD.
 
 ```
 src/
-  chat/         # ChatProvider, context, active-conversation helpers
-  components/   # UI (ChatLayout, SidebarNav, Chat, Message, SendMessage, ...)
-  hooks/        # useTyping
-  lib/          # messageActions, image compression, sentry init
-  utils/        # time formatting
-  firebase.ts   # Firebase init (auth, db)
-  rooms.ts      # channel definitions
-firestore.rules # Firestore security rules
+  main.tsx, App.tsx, ChatLayout.tsx   # entry, sign-in gate, signed-in shell
+  features/
+    auth/           # SignIn
+    conversations/  # ChatProvider + useChat, SidebarNav, Header, channel list
+    messages/       # Chat, Message, SendMessage, TypingIndicator, useTyping,
+                    # reactions, message actions, image compression, time
+  shared/
+    components/     # Avatar, Logo, ConfirmDialog
+    services/       # Firebase init (auth, db), Sentry init
+firestore.rules     # Firestore security rules
 ```
+
+Each feature folder holds `components/`, `hooks/`, `models/`, `services/` and
+`utils/` as it needs them (Layout: By-Feature, declared in `CLAUDE.md`).
 
 ## 🚀 Getting Started
 
@@ -96,7 +101,7 @@ npm test              # Vitest
 
 ### Firebase configuration
 
-The web Firebase config in `src/firebase.ts` is safe to commit — access is
+The web Firebase config in `src/shared/services/firebase.ts` is safe to commit — access is
 controlled by **security rules**, not key secrecy. To run against your own
 project, swap the config and publish `firestore.rules`
 (Firebase Console → Firestore → Rules), then enable the **Google** and

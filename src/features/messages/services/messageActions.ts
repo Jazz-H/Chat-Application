@@ -1,6 +1,6 @@
 import { doc, updateDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "../firebase";
-import { nextReactions } from "./reactions";
+import { db } from "../../../shared/services/firebase";
+import { nextReactions } from "../models/reactions";
 
 function messageRef(chatPath: string[], messageId: string) {
   return doc(db, [...chatPath, "messages", messageId].join("/"));

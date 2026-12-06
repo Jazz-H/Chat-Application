@@ -1,6 +1,6 @@
-import { auth } from "../firebase";
-import Avatar from "./Avatar";
-import type { ActiveChat } from "../chat/chat";
+import { auth } from "../../../shared/services/firebase";
+import Avatar from "../../../shared/components/Avatar";
+import type { ActiveChat } from "../hooks/chat";
 
 interface HeaderProps {
   active: ActiveChat;

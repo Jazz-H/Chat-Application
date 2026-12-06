@@ -1,11 +1,11 @@
 import { useState } from "react";
-import ChatProvider from "../chat/ChatProvider";
-import { useChat, chatPathFor } from "../chat/chat";
-import SidebarNav from "./SidebarNav";
-import Header from "./Header";
-import Chat from "./Chat";
-import TypingIndicator from "./TypingIndicator";
-import SendMessage from "./SendMessage";
+import ChatProvider from "./features/conversations/components/ChatProvider";
+import { useChat, chatPathFor } from "./features/conversations/hooks/chat";
+import SidebarNav from "./features/conversations/components/SidebarNav";
+import Header from "./features/conversations/components/Header";
+import Chat from "./features/messages/components/Chat";
+import TypingIndicator from "./features/messages/components/TypingIndicator";
+import SendMessage from "./features/messages/components/SendMessage";
 
 const ChatShell = () => {
   const { active } = useChat();
