@@ -1,9 +1,6 @@
 ## Purpose & direction
 
-> DRAFT: confirm
-
-**For:** anyone who opens the live demo (chatappdemo-e1b26.web.app), and reviewers of Jazz's portfolio; whether it should
-grow real users is unknown.
+**For:** anyone who opens the live demo (chatappdemo-e1b26.web.app), and reviewers of Jazz's portfolio. It stays a demo: no real users to grow.
 **Job:** real-time chat that just works: public Channels and private Direct messages, with typing, reactions, edits and
 images, kept safe by `firestore.rules`.
 **Direction:** the README's Roadmap: tests against the Firebase emulator (rules and data paths; Vitest and React Testing
