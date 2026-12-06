@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot } from "firebase/firestore";
 import type { Timestamp } from "firebase/firestore";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 
 interface TypingIndicatorProps {
   chatPath: string[];

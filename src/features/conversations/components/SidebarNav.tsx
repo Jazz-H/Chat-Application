@@ -1,7 +1,8 @@
 import { useEffect, useState } from "react";
 import { collection, onSnapshot, query, where } from "firebase/firestore";
 import type { Timestamp } from "firebase/firestore";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import { ROOMS } from "../models/rooms";
 import { useChat } from "../hooks/chat";
 import Logo from "../../../shared/components/Logo";

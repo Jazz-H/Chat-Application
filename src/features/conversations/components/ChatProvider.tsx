@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import { doc, setDoc, serverTimestamp } from "firebase/firestore";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import { DEFAULT_ROOM, type Room } from "../models/rooms";
 import { ChatContext, dmId, type ActiveChat } from "../hooks/chat";
 
