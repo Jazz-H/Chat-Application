@@ -5,7 +5,8 @@ import {
   type ChangeEvent,
   type FormEvent,
 } from "react";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import { addDoc, collection, serverTimestamp } from "firebase/firestore";
 import { useTyping } from "../hooks/useTyping";
 import { compressImageToDataUrl, MAX_IMAGE_BYTES } from "../services/image";

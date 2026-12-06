@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useRef } from "react";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import { doc, setDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
 
 // Refresh the typing doc at most this often while actively typing, and clear

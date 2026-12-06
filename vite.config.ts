@@ -7,6 +7,14 @@ import react from "@vitejs/plugin-react";
 // default chunking.
 function vendorChunk(id: string): string | null {
   if (!id.includes("node_modules")) return null;
+  // Firestore gets its own chunk: only the lazily loaded chat imports it, so
+  // the sign-in screen loads just the app and Auth parts of Firebase.
+  if (
+    id.includes("@firebase/firestore") ||
+    id.includes("/firebase/firestore") ||
+    id.includes("@firebase/webchannel-wrapper")
+  )
+    return "firestore";
   if (id.includes("@firebase") || id.includes("firebase")) return "firebase";
   if (id.includes("@sentry")) return "sentry";
   if (
@@ -25,10 +33,6 @@ export default defineConfig({
     // Keep the output dir as `build` so Firebase Hosting config and the
     // deploy workflows continue to work unchanged.
     outDir: "build",
-    // The firebase chunk is about 580 kB minified (175 kB gzip) since
-    // Firebase 13. It's a stable, separately cached chunk, so the default
-    // 500 kB warning is raised just above it rather than splitting the SDK.
-    chunkSizeWarningLimit: 650,
     rolldownOptions: {
       output: {
         codeSplitting: {

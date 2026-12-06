@@ -1,6 +1,5 @@
 import { initializeApp } from "firebase/app";
 import { getAuth } from "firebase/auth";
-import { getFirestore } from "firebase/firestore";
 
 // Firebase web API keys are safe to expose in client code; access is
 // controlled by Firestore Security Rules, not by key secrecy.
@@ -14,7 +13,8 @@ const firebaseConfig = {
   measurementId: "G-20QE356L8C",
 };
 
-const app = initializeApp(firebaseConfig);
+// Only the app and Auth load with the sign-in screen. Firestore lives in
+// ./firestore.ts, which only the lazily loaded chat imports.
+export const app = initializeApp(firebaseConfig);
 
 export const auth = getAuth(app);
-export const db = getFirestore(app);

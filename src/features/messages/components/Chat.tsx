@@ -1,6 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import Message from "./Message";
-import { auth, db } from "../../../shared/services/firebase";
+import { auth } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import {
   query,
   collection,

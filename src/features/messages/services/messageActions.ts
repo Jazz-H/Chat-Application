@@ -1,5 +1,5 @@
 import { doc, updateDoc, deleteDoc, serverTimestamp } from "firebase/firestore";
-import { db } from "../../../shared/services/firebase";
+import { db } from "../../../shared/services/firestore";
 import { nextReactions } from "../models/reactions";
 
 function messageRef(chatPath: string[], messageId: string) {
